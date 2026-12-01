@@ -344,7 +344,7 @@ h3,.qh{break-after:avoid;page-break-after:avoid}
 <button data-g="ex" data-t="h">Intestazione</button><button data-g="ex" data-t="li">Elenco</button><button data-g="ex" data-t="mc">Scelta multipla</button><button data-g="ex" data-t="vf">Vero/Falso</button><button data-g="ex" data-t="sn">Sì/No</button><button data-g="ex" data-t="col">Collegamento</button><button data-g="ex" data-t="cmp">Completa</button><button data-g="ex" data-t="ord">Ordina</button><button data-g="ex" data-t="open">Risposta aperta</button><button data-g="ex" id="tbopen">▦ Tabella…</button>
 <button data-g="ma" data-t="gr">Grafico a quadretti</button><button data-g="ma" data-t="ad">Addizione</button><button data-g="ma" data-t="su">Sottrazione</button><button data-g="ma" data-t="mu">Moltiplicazione</button><button data-g="ma" data-t="di">Divisione</button>
 <button data-g="mu" data-t="mel">Melodia</button><button data-g="mu" data-t="nom">Nomi delle note</button><button data-g="mu" data-t="dur">Durate</button><button data-g="mu" data-t="vuo">Pentagramma vuoto</button><button data-g="mu" id="mopen">🎹 Scrivi le note…</button>
-<button data-g="ge" data-t="gre">Retta</button><button data-g="ge" data-t="gsr">Semiretta</button><button data-g="ge" data-t="gsg">Segmento</button><button data-g="ge" data-t="gpa">Rette parallele</button><button data-g="ge" data-t="gin">Rette incidenti</button><button data-g="ge" data-t="gpe">Rette perpendicolari</button><button data-g="ge" data-t="sgc">Segmenti consecutivi</button><button data-g="ge" data-t="sga">Segmenti adiacenti</button><button data-g="ge" data-t="sgi">Segmenti incidenti</button><button data-g="ge" data-t="sgp">Segmenti paralleli</button><button data-g="ge" data-t="sgq">Segmenti perpendicolari</button><button data-g="ge" data-t="sgs">Segmenti sovrapposti</button><button data-g="ge" data-t="sgd">Segmenti disgiunti</button><button data-g="ge" data-t="sgr">Riconosci i segmenti</button><button data-g="ge" data-t="gri">Riconosci la linea</button><button data-g="ge" data-t="gpi">Il piano</button><button data-g="ge" data-t="ggr">Lettere greche</button><button data-g="ge" data-t="gap">Appartiene o no?</button><button data-g="ge" data-t="seg">Somma di segmenti</button><button data-g="ge" data-t="sgx">Somma: esercizi</button>
+<button data-g="ge" data-t="gre">Retta</button><button data-g="ge" data-t="gsr">Semiretta</button><button data-g="ge" data-t="gsg">Segmento</button><button data-g="ge" data-t="gpa">Rette parallele</button><button data-g="ge" data-t="gin">Rette incidenti</button><button data-g="ge" data-t="gpe">Rette perpendicolari</button><button data-g="ge" data-t="sgc">Segmenti consecutivi</button><button data-g="ge" data-t="sga">Segmenti adiacenti</button><button data-g="ge" data-t="sgi">Segmenti incidenti</button><button data-g="ge" data-t="sgp">Segmenti paralleli</button><button data-g="ge" data-t="sgq">Segmenti perpendicolari</button><button data-g="ge" data-t="sgs">Segmenti sovrapposti</button><button data-g="ge" data-t="sgd">Segmenti disgiunti</button><button data-g="ge" data-t="sgr">Riconosci i segmenti</button><button data-g="ge" data-t="gri">Riconosci la linea</button><button data-g="ge" data-t="gpi">Il piano</button><button data-g="ge" data-t="ggr">Lettere greche</button><button data-g="ge" data-t="gap">Appartiene o no?</button><button data-g="ge" data-t="seg">Somma di segmenti</button><button data-g="ge" data-t="sgx">Somma: esercizi</button><button data-g="ge" data-t="cmp2">Confronto di segmenti</button><button data-g="ge" data-t="cmx">Confronto: esercizi</button>
 </div>
 <div class="taw"><div id="tab" aria-hidden="true"></div><textarea id="ta" spellcheck="false" aria-label="Testo del foglio"></textarea></div>
 <details><summary>Come si scrive</summary>
@@ -357,6 +357,7 @@ h3,.qh{break-after:avoid;page-break-after:avoid}
 <p><b>G: segmenti consecutivi A B C</b> disegna due segmenti con l’estremo B in comune. Gli altri tipi: <b>adiacenti</b> (sulla stessa retta), <b>incidenti</b> (si incontrano in P), <b>paralleli</b>, <b>perpendicolari</b>, <b>sovrapposti</b>, <b>disgiunti</b>. Le lettere sono i nomi dei punti: se non le scrivi, il programma le sceglie da solo. <b>G?:</b> nasconde il nome del tipo.</p>
 <p><b>G: piano alfa A B fuori C</b> disegna un piano con i punti A e B sopra e C fuori; sotto compaiono <b>A ∈ α</b>, <b>C ∉ α</b>. Nomi del piano: <b>alfa beta gamma omega sigma</b> (o α β γ ω σ). Nel testo, <b>∈</b> = appartiene e <b>∉</b> = non appartiene, con il loro pittogramma.</p>
 <p><b>G: 5 + 3</b> somma di segmenti: tre riquadri grandi con i segmenti, la somma geometrica (uno dopo l’altro) e il calcolo. Esercizi: <b>G?: 5 + 3</b> lascia in bianco le misure e il totale da scrivere; <b>G: 5 + ? = 12</b> chiede il segmento che manca. <b>| mm</b> cambia l’unità (cm se non scrivi niente), <b>= 8</b> mostra il totale. Fino a 4 segmenti, totale massimo 100; i risultati compaiono con «Mostra risultati».</p>
+<p><b>G: confronta 7 4</b> confronto tra segmenti: li disegna uno sotto l’altro con righe tratteggiate sulle estremità, e il segno <b>&gt;</b> <b>&lt;</b> <b>=</b> da scrivere. Con tre misure (<b>G: confronta 6 9 3</b>) si mettono in ordine. <b>G?: confronta 8 5</b> è l’esercizio «a vista»: senza misure. <b>| mm</b> cambia l’unità. Il segno e la differenza compaiono con «Mostra risultati».</p>
 </details>
 </section>
 
@@ -2089,6 +2090,38 @@ function seg(str,s0,e0,exr){
   b3.append(row,cap);
   w.dataset.s=s0;w.dataset.e=e0;w.onclick=ev=>{ev.stopPropagation();selRange(s0,e0,LASTP!=="touch")};
   w.append(b1,b2,b3);return w}
+/* ---------- geometria: confronto tra segmenti ---------- */
+function cmp(str,s0,e0,exr){
+  const w=el("div","mus"),bad=m=>{w.className="merr";w.textContent=m+": "+str;return w};
+  const pm=str.split("|"),u=(pm[1]||"").trim()||"cm",tk=pm[0].trim().split(/[\s,;]+/).filter(Boolean);
+  if(tk.length<2||tk.length>3||tk.some(x=>!/^\d+(?:[.,]\d+)?$/.test(x)))return bad("Scrivi 2 o 3 misure, per esempio G: confronta 7 4");
+  const v=tk.map(x=>parseFloat(x.replace(",","."))),n=v.length;
+  if(v.some(x=>!(x>0)||x>100))return bad("Le misure vanno da più di 0 a 100");
+  const fm=x=>String(x).replace(".",","),r2=x=>Math.round(x*100)/100,L="ABCDEF",CL=["#2b6cb0","#d97706","#2f855a"],us=" "+esc(u),nm=i=>L[2*i]+L[2*i+1],sg=(a,b)=>a>b?">":a<b?"<":"=";
+  const mx=Math.max(...v),U=Math.min(34,600/mx),M=46,W=Math.round(mx*U+2*M),F=' font-family="Verdana,sans-serif" text-anchor="middle"',RH=88,H=40+(n-1)*RH+76;
+  const tx=(x,y,t,c,z)=>'<text x="'+f1(x)+'" y="'+y+'" font-size="'+(z||20)+'" font-weight="700" fill="'+c+'"'+F+'>'+t+'</text>';
+  const pt=(x,y,c)=>'<line x1="'+f1(x)+'" y1="'+(y-13)+'" x2="'+f1(x)+'" y2="'+(y+13)+'" stroke="'+c+'" stroke-width="4"/><circle cx="'+f1(x)+'" cy="'+y+'" r="5.5" fill="'+c+'"/>';
+  let g='';const ends=[...new Set(v.map(a=>f1(M+a*U)))];
+  ends.concat([f1(M)]).forEach(x=>{g+='<line x1="'+x+'" y1="22" x2="'+x+'" y2="'+(H-14)+'" stroke="#9aa5b5" stroke-width="2" stroke-dasharray="6 6"/>'});
+  v.forEach((a,i)=>{const y=62+i*RH,x2=M+a*U,c=CL[i];
+    g+='<line x1="'+M+'" y1="'+y+'" x2="'+f1(x2)+'" y2="'+y+'" stroke="'+c+'" stroke-width="8" stroke-linecap="round"/>'+pt(M,y,c)+pt(x2,y,c)
+      +tx((M+x2)/2,y-24,exr?nm(i):nm(i)+" = "+fm(a)+us,c)+tx(M,y+42,L[2*i],c,22)+tx(x2,y+42,L[2*i+1],c,22)});
+  const bx=t=>{const d=el("div"),h=el("div");d.style.cssText="border:2px solid #c9d6e8;border-radius:14px;padding:16px 18px;margin:0 0 22px;background:#fff;break-inside:avoid;page-break-inside:avoid";h.textContent=t;h.style.cssText="font-weight:800;font-size:1.05rem;margin:0 0 16px;color:#1f2430";d.append(h);return d};
+  const T1=(c,t,col)=>{const e=el("span",c);e.textContent=t;if(col)e.style.color=col;return e},bxa=t=>{const a=el("span","ans"),r=el("span","rs");r.textContent=t;a.append(r);return a};
+  const b1=bx("1 · I segmenti: guarda le righe tratteggiate"),b2=bx(n===2?"2 · Qual è più lungo? Scrivi >, < oppure =":"2 · Mettili in ordine, dal più corto al più lungo");
+  const k=curZ();b1.insertAdjacentHTML("beforeend",'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Segmenti da confrontare" style="width:'+Math.round(W*k)+'px;max-width:100%;height:auto;display:block;margin:0 auto">'+g+'</svg>');
+  const ord=[...v.keys()].sort((a,b)=>v[a]-v[b]||a-b),idx=n===2?[0,1]:ord;
+  const r2w=el("div","me"),r3=el("div","me");r2w.style.margin=r3.style.margin="0";
+  idx.forEach((i,j)=>{if(j){r2w.append(bxa(sg(v[idx[j-1]],v[i])));r3.append(bxa(sg(v[idx[j-1]],v[i])))}r2w.append(T1("mn",nm(i),CL[i]));r3.append(T1("mn",fm(v[i])))});
+  b2.append(r2w);w.append(b1,b2);
+  if(!exr){const b3=bx("3 · I numeri");b3.append(r3);
+    if(n===2){const d=r2(Math.abs(v[0]-v[1])),r=el("div","me");r.style.margin="14px 0 0";
+      if(d>0){const t=el("span");t.textContent="Differenza: "+nm(v[0]>v[1]?0:1)+" è più lungo di "+nm(v[0]>v[1]?1:0)+" di";t.style.cssText="font-size:1.1rem;font-weight:700";r.append(t,bxa(fm(d)+us))}
+      else{const t=el("span","mans");t.textContent="I due segmenti hanno la stessa misura: sono congruenti.";t.style.cssText="font-size:1.1rem;font-weight:700";r.append(t)}
+      b3.append(r)}
+    w.append(b3)}
+  w.dataset.s=s0;w.dataset.e=e0;w.onclick=ev=>{ev.stopPropagation();selRange(s0,e0,LASTP!=="touch")};
+  return w}
 function geo(src,hide,s,e){
   const d=parseGeo(src),w=el("div","mus geo");w.dataset.s=s;w.dataset.e=e;
   if(d.type){w.insertAdjacentHTML("beforeend",geoSvg(d));const c=el("div","gcap"+(hide?" mans":""));c.textContent=GT[d.type];w.append(c)}
@@ -2121,6 +2154,7 @@ function render(){
     if(/^\|/.test(line)){tabRow(raw,L0)}
     else if(line==="---"){m.append(el("div","pb"));cur=null}
     else if(mm=line.match(/^M:\s*(.+)/i)){(cur||m).append(math(mm[1]))}
+    else if(mm=line.match(/^G(\?)?:\s*confronta\s+(.+)$/i)){(cur||m).append(cmp(mm[2],L0,L0+raw.length,!!mm[1]))}
     else if(mm=line.match(/^G(\?)?:\s*([\d?].*)$/i)){(cur||m).append(seg(mm[2],L0,L0+raw.length,!!mm[1]))}
     else if(mm=line.match(/^G(\?)?:\s*(.*)$/i)){(cur||m).append(geo(mm[2],!!mm[1],L0,L0+raw.length))}
     else if(mm=line.match(/^N(\?)?:\s*(.*)$/i)||line.match(/^♪(\?)?:?\s*(.*)$/)){(cur||m).append(music(mm[2],!!mm[1],L0,L0+raw.length))}
@@ -2345,7 +2379,9 @@ gpi:"# Il piano\n1. Il piano è una superficie piatta. Il piano non ha fine.\nG:
 ggr:"1. Le lettere greche.\nParole: alfa, beta, gamma, omega, sigma\nParole: α, β, γ, ω, σ\n",
 gap:"1. Scegli: ∈ (appartiene) oppure ∉ (non appartiene).\nParole: ∈, ∉\nG: piano alfa A fuori C\nA __ α\nC __ α\n",
 seg:"1. Somma i segmenti: disegna uno dopo l'altro e calcola.\nG: 5 + 3\nG: 4 + 2 + 6 | cm\n",
-sgx:"1. Disegna i segmenti uno dopo l'altro e calcola la somma.\nG: 6 + 4\n\n2. Scrivi tu le misure e la somma.\nG?: 5 + 3\n\n3. Trova il segmento che manca.\nG: 5 + ? = 12\n"};
+sgx:"1. Disegna i segmenti uno dopo l'altro e calcola la somma.\nG: 6 + 4\n\n2. Scrivi tu le misure e la somma.\nG?: 5 + 3\n\n3. Trova il segmento che manca.\nG: 5 + ? = 12\n",
+cmp2:"1. Confronta i segmenti.\nG: confronta 7 4\n\nG: confronta 5 5 | mm\n",
+cmx:"1. Guarda i segmenti: qual è il più lungo? Scrivi >, < oppure =.\nG?: confronta 8 5\n\n2. Metti in ordine dal più corto al più lungo.\nG?: confronta 6 9 3\n\n3. Confronta le misure.\nG: confronta 7 4\n"};
 function addTpl(k){const ta=$("ta"),t=ta.value,s=t.trimEnd().length;editText(s,t.length,(t.trim()?"\n\n":"")+T[k]);ta.scrollTop=ta.scrollHeight}
 document.querySelectorAll("#tp button[data-t]").forEach(b=>b.onclick=()=>addTpl(b.dataset.t));
 let TAB=ld("caa_tab","ex");
@@ -2849,8 +2885,9 @@ Object.assign(LTA,{abbraccio:"abbracciare",rabbia:"arrabbiato",infermiera:"infer
 }
 
 /* ---------- avviso delle novità (compare una sola volta dopo ogni aggiornamento) ---------- */
-const VER="2026-12-01b";
+const VER="2026-12-01c";
 const NEWS=[
+{v:"2026-12-01c",h:"Geometria: confronto tra segmenti",t:["Nuovi modelli «Confronto di segmenti» e «Confronto: esercizi» nella scheda Geometria. Si scrive, per esempio, G: confronta 7 4 (anche 3 misure per metterli in ordine).","I segmenti sono uno sotto l'altro con righe tratteggiate sulle estremità. Con G?: confronta 8 5 l'esercizio è «a vista», senza misure. Il segno >, < o = e la differenza compaiono con «Mostra risultati»."]},
 {v:"2026-12-01b",h:"Somma di segmenti: più chiara e con gli esercizi",t:["Il disegno è più grande e distanziato, diviso in tre riquadri: i segmenti, la somma geometrica (con la parentesi sotto) e la somma aritmetica.","Nuovo modello «Somma: esercizi» nella scheda Geometria. G?: 5 + 3 lascia le misure in bianco da scrivere; G: 5 + ? = 12 chiede il segmento che manca. I risultati compaiono con «Mostra risultati»."]},
 {v:"2026-12-01",h:"Geometria: somma di segmenti",t:["Nella scheda Geometria c'è il nuovo modello «Somma di segmenti». Si scrive, per esempio, G: 5 + 3 (fino a 4 segmenti, totale massimo 100).","Il foglio disegna i segmenti, li mette uno dopo l'altro (somma geometrica) e scrive il calcolo (somma aritmetica). Con | mm cambi l'unità di misura; con = 8 mostri il risultato, altrimenti si vede con «Mostra risultati»."]},
 {v:"2026-11-26b",h:"Nuovi pittogrammi CAA Studio (serie 1)",t:["Aggiunti circa 70 pittogrammi originali: aggettivi (sporco, pulito, bagnato, asciutto, pesante, leggero, duro, morbido, lungo, corto, largo, stretto, aperto, chiuso, nuovo, vecchio, forte, debole), scuola (cancellare, pagina, lista, classe, agenda, esame, ripetere, misurare, piegare, ritagliare), salute (dolore, febbre, tosse, cerotto, medicina, termometro, dentista, farmacia, vaccino, ambulanza, infermiere), abbigliamento, casa e luoghi. Si vedono scegliendo lo stile CAA Studio."]},
