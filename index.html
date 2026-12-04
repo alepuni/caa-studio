@@ -72,6 +72,13 @@ body.m-comb #hdl{display:flex}
 #tpt{display:none;font-size:.8rem;padding:5px 9px}
 .tp{display:flex;flex-wrap:wrap;gap:6px}
 .tp button{font-size:.8rem;padding:4px 8px}
+#tpm{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#tpm .chip{font-size:.85rem;padding:6px 12px;border-radius:999px;font-weight:700;background:#fff}
+#tpm .bk{font-weight:700;background:var(--line);color:#fff}
+#tpm .gt{font-weight:700;font-size:.85rem}
+#tpm .rl{font-size:.75rem;color:var(--mut);width:100%;margin-top:2px}
+#tpm .rc{font-size:.78rem;padding:3px 9px;border-radius:999px}
+body.m-comb .ed:not(.open) #tpm{display:none}
 .taw{position:relative;flex:1;min-height:80px;background:#fff;border-radius:8px}
 #ta,#tab{margin:0;font-family:inherit;font-size:.95rem;line-height:1.45;padding:8px 10px;border:1px solid var(--line);border-radius:8px;white-space:pre-wrap;overflow-wrap:break-word;word-wrap:break-word;word-break:normal;letter-spacing:normal;tab-size:4}
 #ta{position:absolute;inset:0;width:100%;height:100%;resize:none;background:transparent;z-index:1;overflow-y:auto}
@@ -340,6 +347,7 @@ h3,.qh{break-after:avoid;page-break-after:avoid}
 <div class="tabs" role="tablist"><button data-g="ex" class="on">Esercizi</button><button data-g="ma">Matematica</button><button data-g="mu">Musica</button><button data-g="ge">Geometria</button></div>
 <button id="pbk" type="button" title="Inserisci un’interruzione di pagina: da qui in poi il foglio continua nella pagina successiva">📄 Pagina nuova</button><button id="mg" type="button" title="Unisci in un solo simbolo le parole selezionate">🔗 Unisci</button>
 </div>
+<div id="tpm"></div>
 <div class="tp" id="tp">
 <button data-g="ex" data-t="h">Intestazione</button><button data-g="ex" data-t="li">Elenco</button><button data-g="ex" data-t="mc">Scelta multipla</button><button data-g="ex" data-t="vf">Vero/Falso</button><button data-g="ex" data-t="sn">Sì/No</button><button data-g="ex" data-t="col">Collegamento</button><button data-g="ex" data-t="cmp">Completa</button><button data-g="ex" data-t="ord">Ordina</button><button data-g="ex" data-t="open">Risposta aperta</button><button data-g="ex" id="tbopen">▦ Tabella…</button>
 <button data-g="ma" data-t="gr">Grafico a quadretti</button><button data-g="ma" data-t="ad">Addizione</button><button data-g="ma" data-t="su">Sottrazione</button><button data-g="ma" data-t="mu">Moltiplicazione</button><button data-g="ma" data-t="di">Divisione</button>
@@ -2385,7 +2393,21 @@ cmx:"1. Guarda i segmenti: qual è il più lungo? Scrivi >, < oppure =.\nG?: con
 function addTpl(k){const ta=$("ta"),t=ta.value,s=t.trimEnd().length;editText(s,t.length,(t.trim()?"\n\n":"")+T[k]);ta.scrollTop=ta.scrollHeight}
 document.querySelectorAll("#tp button[data-t]").forEach(b=>b.onclick=()=>addTpl(b.dataset.t));
 let TAB=ld("caa_tab","ex");
-function setTab(g){TAB=g;sv("caa_tab",g);document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.g===g));document.querySelectorAll("#tp button").forEach(b=>b.hidden=b.dataset.g!==g)}
+const GR={ex:[["Inizio e testo",["h","li","tbopen"]],["Domande",["mc","vf","sn","open"]],["Collegare e completare",["col","cmp","ord"]]],
+ma:[["Operazioni",["ad","su","mu","di"]],["Grafici",["gr"]]],
+mu:[["Leggere le note",["mel","nom"]],["Ritmo e durate",["dur"]],["Scrivere",["vuo","mopen"]]],
+ge:[["Rette",["gre","gsr","gsg","gpa","gin","gpe"]],["Segmenti",["sgc","sga","sgi","sgp","sgq","sgs","sgd"]],["Riconoscere",["gri","sgr"]],["Piano e punti",["gpi","ggr","gap"]],["Somma e confronto",["seg","sgx","cmp2","cmx"]]]};
+let SG=null,REC=ld("caa_rec",[]);if(!Array.isArray(REC))REC=[];
+const bk=b=>b.dataset.t||b.id,tbtn=k=>[...document.querySelectorAll("#tp button")].find(b=>b.dataset.g===TAB&&bk(b)===k);
+function menu(){
+  const m=$("tpm"),G=GR[TAB]||[],cur=SG&&G.find(x=>x[0]===SG);m.innerHTML="";
+  document.querySelectorAll("#tp button").forEach(b=>{b.hidden=!(cur&&b.dataset.g===TAB&&cur[1].includes(bk(b)))});
+  if(cur){const b=el("button","bk");b.type="button";b.textContent="← Indietro";b.onclick=()=>{SG=null;menu()};const t=el("span","gt");t.textContent=cur[0];m.append(b,t);return}
+  G.forEach(x=>{const b=el("button","chip");b.type="button";b.textContent=x[0]+" ("+x[1].length+")";b.onclick=()=>{SG=x[0];menu()};m.append(b)});
+  const rc=REC.filter(k=>tbtn(k)).slice(0,4);
+  if(rc.length){const l=el("div","rl");l.textContent="Ultimi usati";m.append(l);rc.forEach(k=>{const b=el("button","rc");b.type="button";b.textContent=tbtn(k).textContent.replace(/^[^\p{L}]+/u,"");b.onclick=()=>tbtn(k).click();m.append(b)})}}
+document.querySelectorAll("#tp button").forEach(b=>b.addEventListener("click",()=>{const k=bk(b);REC=[k,...REC.filter(x=>x!==k)].slice(0,12);sv("caa_rec",REC);if(!SG)menu()}));
+function setTab(g){TAB=g;SG=null;sv("caa_tab",g);document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.g===g));menu()}
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>setTab(b.dataset.g));
 $("tpt").onclick=()=>{const o=document.querySelector(".ed").classList.toggle("open");$("tpt").setAttribute("aria-expanded",o);$("tpt").textContent=o?"Modelli ▴":"Modelli ▾"};
 $("mopen").onclick=()=>openME(null);
@@ -2885,8 +2907,9 @@ Object.assign(LTA,{abbraccio:"abbracciare",rabbia:"arrabbiato",infermiera:"infer
 }
 
 /* ---------- avviso delle novità (compare una sola volta dopo ogni aggiornamento) ---------- */
-const VER="2026-12-01c";
+const VER="2026-12-04";
 const NEWS=[
+{v:"2026-12-04",h:"Menù dei modelli più snello",t:["I modelli sono raggruppati per argomento: sotto le schede compaiono i gruppi (per esempio in Geometria: Rette, Segmenti, Riconoscere, Piano e punti, Somma e confronto). Un clic apre il gruppo, «← Indietro» torna all'elenco.","Sotto i gruppi, la riga «Ultimi usati» mostra i modelli che hai usato più di recente nella scheda."]},
 {v:"2026-12-01c",h:"Geometria: confronto tra segmenti",t:["Nuovi modelli «Confronto di segmenti» e «Confronto: esercizi» nella scheda Geometria. Si scrive, per esempio, G: confronta 7 4 (anche 3 misure per metterli in ordine).","I segmenti sono uno sotto l'altro con righe tratteggiate sulle estremità. Con G?: confronta 8 5 l'esercizio è «a vista», senza misure. Il segno >, < o = e la differenza compaiono con «Mostra risultati»."]},
 {v:"2026-12-01b",h:"Somma di segmenti: più chiara e con gli esercizi",t:["Il disegno è più grande e distanziato, diviso in tre riquadri: i segmenti, la somma geometrica (con la parentesi sotto) e la somma aritmetica.","Nuovo modello «Somma: esercizi» nella scheda Geometria. G?: 5 + 3 lascia le misure in bianco da scrivere; G: 5 + ? = 12 chiede il segmento che manca. I risultati compaiono con «Mostra risultati»."]},
 {v:"2026-12-01",h:"Geometria: somma di segmenti",t:["Nella scheda Geometria c'è il nuovo modello «Somma di segmenti». Si scrive, per esempio, G: 5 + 3 (fino a 4 segmenti, totale massimo 100).","Il foglio disegna i segmenti, li mette uno dopo l'altro (somma geometrica) e scrive il calcolo (somma aritmetica). Con | mm cambi l'unità di misura; con = 8 mostri il risultato, altrimenti si vede con «Mostra risultati»."]},
